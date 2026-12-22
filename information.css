@@ -1,0 +1,274 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  --ink: #102545;
+  --blue: #1356bd;
+  --line: #dbe4ef;
+}
+body {
+  margin: 0;
+  font:
+    1.02rem/1.65 system-ui,
+    sans-serif;
+  color: #334964;
+  overflow-wrap: anywhere;
+}
+.wrap {
+  margin: auto;
+  width: min(1080px, 90%);
+}
+a {
+  color: var(--blue);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+a:focus-visible {
+  outline: 3px solid #c75f08;
+  outline-offset: 4px;
+}
+.skip {
+  position: fixed;
+  top: -6rem;
+  padding: 0.8rem;
+  background: white;
+  left: 1rem;
+}
+.skip:focus {
+  top: 8px;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.top,
+nav,
+.actions,
+.brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.top {
+  min-height: 80px;
+  column-gap: 2rem;
+  padding: 12px 0;
+}
+.brand {
+  color: var(--ink);
+  font-weight: 750;
+  gap: 0.55rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.04em;
+  margin-right: auto;
+}
+.brand,
+.open,
+nav a {
+  text-decoration: none;
+}
+nav {
+  gap: 0 1.55rem;
+  font-size: 0.94rem;
+}
+nav a {
+  color: #385471;
+  padding: 0.65rem 0;
+  font-weight: 550;
+}
+nav a:hover,
+nav [aria-current] {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.38rem;
+}
+.open {
+  background: #edf4ff;
+  padding: 0.55rem 1rem;
+  font-weight: 650;
+  border-radius: 10px;
+  font-size: 0.93rem;
+}
+.lead {
+  border-bottom: 1px solid var(--line);
+  padding: clamp(2rem, 6vw, 4.25rem) 0 2.4rem;
+}
+.lead p {
+  font-size: clamp(1.08rem, 2vw, 1.22rem);
+  max-width: 44rem;
+  margin: 1rem 0 0;
+}
+h1,
+h2,
+strong {
+  color: var(--ink);
+}
+h1,
+h2 {
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -0.036em;
+}
+h1 {
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+  letter-spacing: -0.05em;
+}
+h2 {
+  font-size: clamp(1.32rem, 2.8vw, 1.62rem);
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(200px, 24%) minmax(0, 45rem);
+  gap: 6%;
+  align-items: start;
+  padding: 2.5rem 0 4.5rem;
+}
+.index {
+  position: sticky;
+  top: 2rem;
+  flex-direction: column;
+  align-items: stretch;
+}
+.index strong {
+  margin-bottom: 0.55rem;
+}
+.index a {
+  padding: 0.52rem 0;
+}
+article > :first-child {
+  margin-top: 0;
+}
+section {
+  margin-top: 2.1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 0.8rem;
+}
+h2 + p {
+  margin-top: 0.8rem;
+}
+ol,
+ul {
+  padding-left: 1.4rem;
+}
+li {
+  margin-bottom: 0.85rem;
+  padding-left: 0.18rem;
+}
+li::marker {
+  font-weight: 700;
+  color: var(--blue);
+}
+.primary {
+  display: inline-block;
+  color: white;
+  font-weight: 650;
+  background: #165cca;
+  border-radius: 11px;
+  padding: 0.8rem 1.2rem;
+  text-decoration: none;
+}
+.primary:hover {
+  background: #103e91;
+}
+.meta,
+.hint,
+.contact {
+  font-size: 0.94rem;
+  color: #465e78;
+}
+.box {
+  padding: clamp(1.2rem, 3vw, 1.85rem);
+  background: #eff6ff;
+  border: 1px solid #d4e6ff;
+  border-radius: 18px;
+}
+.actions {
+  gap: 0.7rem 1.4rem;
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+.hint {
+  border-left: 3px solid #7699cb;
+  padding-left: 0.9rem;
+  margin-bottom: 0;
+}
+footer {
+  background: #f5f8fc;
+  border-top: 1px solid var(--line);
+  padding: 2.1rem 0;
+}
+footer p {
+  margin: 0.4rem 0;
+}
+@media (max-width: 770px) {
+  .top {
+    gap: 0.35rem;
+    padding: 1rem 0 0.4rem;
+  }
+  .top nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .top nav,
+  footer nav {
+    column-gap: 0.85rem;
+    font-size: 0.87rem;
+  }
+  .open {
+    padding: 0.55rem 0.72rem;
+  }
+  .brand {
+    font-size: 1.12rem;
+    gap: 0.3rem;
+  }
+  .lead {
+    padding-bottom: 1.5rem;
+  }
+  .columns {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.4rem 0 3rem;
+  }
+  .index {
+    position: static;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 0.9rem;
+  }
+  .index strong {
+    grid-column: span 2;
+    margin-bottom: 0.2rem;
+  }
+  .index a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    line-height: 1.35;
+    color: var(--blue);
+  }
+  .box .primary {
+    width: 100%;
+    text-align: center;
+  }
+}
+@media print {
+  header,
+  footer nav,
+  .index,
+  .skip {
+    display: none;
+  }
+  .columns {
+    display: block;
+  }
+  h2 {
+    break-after: avoid;
+  }
+}
